@@ -202,7 +202,7 @@ const LinkedRecoveryEngine = (() => {
           .filter(h => beh.types.includes(habitType(h)))
           .sort((a, b) => hoursClean(a.quitTime) - hoursClean(b.quitTime))[0];
         if (slowest && slowest.id !== viewingHabit.id) {
-          notes.push(`Dopamine recovery follows ${habitName(slowest)} (${RecoveryEngine.formatDuration(minBeh)} clean) — reward system heals as one.`);
+          notes.push(`This stage follows ${habitName(slowest)} (${RecoveryEngine.formatDuration(minBeh)} clean) — these habits often affect each other.`);
         }
       }
     }
@@ -211,7 +211,7 @@ const LinkedRecoveryEngine = (() => {
       const nicMin = minNicotineHours(allHabits);
       if (nicMin != null && nicMin < effectiveHrs - 1) {
         effectiveHrs = Math.min(effectiveHrs, nicMin);
-        notes.push('Nicotine from another source still occupies receptors — dopamine sensitivity recovers with your shortest nicotine-free time.');
+        notes.push('You still use nicotine in another form, so this stage counts from your shortest nicotine-free time.');
       }
     }
 
@@ -226,7 +226,7 @@ const LinkedRecoveryEngine = (() => {
       effectiveHrs,
       soloStage,
       delayed,
-      note: notes[0] || (delayed ? `${habitName(viewingHabit)}: ${RecoveryEngine.formatDuration(hrs)} so far, but dopamine stage reflects linked recovery at ${RecoveryEngine.formatDuration(effectiveHrs)}.` : null),
+      note: notes[0] || (delayed ? `${habitName(viewingHabit)}: ${RecoveryEngine.formatDuration(hrs)} so far, but this stage reflects your linked habits at ${RecoveryEngine.formatDuration(effectiveHrs)}.` : null),
     };
   }
 

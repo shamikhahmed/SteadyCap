@@ -1,3 +1,18 @@
+## [2.8.0] — 2026-12-24 · One object per app
+
+- Safety: a clear note now says not to stop alcohol, sedatives or opioids suddenly without medical advice, before a stop date is set, in the first ten days, and at the start of the timeline.
+- Health wording checked against NHS, CDC, WHO and published studies. Claims without support are gone: "brain rewires by 90 days", dopamine stages, detox and hair bars, invented vaping recovery.
+- Body bars say they are based only on time and do not measure the body.
+- Fixed the service worker address, which still asked for the previous version.
+- New splash and welcome screens built around a wood and brass spirit level, modelled and rendered for this app in Blender.
+- The Today screen opens with the level beside your greeting.
+- Checked at phone, short phone, tablet and computer sizes, in light and dark.
+
+## [Unreleased] — 2026-12-24
+
+- The SOS screen and Learn had their headings against the screen edge. A margin was written in a way browsers ignore.
+- The words in the daily note have room inside their box.
+
 ## Motion craft — 2026-11-26
 
 - Motion contract: re-synced `capricorn-core.css` + `capricorn-motion.js` from `capricorn-tooling/shared/design-system` (tokens `--cap-dur-*`, splash, view transitions). App shells keep `data-cap-app="1"` instant reveals (no marketing scrub). See `docs/MOTION.md`.

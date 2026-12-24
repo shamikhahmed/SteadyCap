@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="css/cascade.css">
   <style>
     /* Reserve splash + screen chrome before JS (CLS) */
-    #splash.steady-splash { min-height: 100dvh; }
+    #splash { min-height: 100dvh; }
     #screens { min-height: 70dvh; }
     #screen-dashboard.screen { min-height: 60dvh; }
   </style>
@@ -61,20 +61,17 @@
 <meta name="twitter:title" content="SteadyCap — Recovery companion">
 <meta name="twitter:description" content="Recovery companion — routines, medicines, habits, and SOS support. Offline-first, by Capricorn Systems.">
 <meta name="twitter:image" content="https://shamikhahmed.github.io/assets/screenshots/steadycap.png">
+<link rel="preload" as="image" href="assets/welcome.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/cap-poster.css">
 </head>
 <body data-cap-app="1">
   <a href="#app" class="cap-skip-link">Skip to content</a>
-  <div id="splash" class="steady-splash" role="status" aria-live="polite" aria-label="SteadyCap loading">
-    <div class="steady-splash__tray" aria-hidden="true">
-      <span class="steady-splash__pulse"></span>
-      <div class="steady-splash__slots">
-        <span class="steady-splash__slot"></span>
-        <span class="steady-splash__slot"></span>
-        <span class="steady-splash__slot steady-splash__slot--filled"></span>
-      </div>
+  <div id="splash" role="status" aria-live="polite" aria-label="SteadyCap loading" class="cap-poster cap-poster--fixed cap-poster--splash">
+    <img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440">
+    <div class="cap-poster__copy">
+      <p class="cap-poster__line">SteadyCap</p>
+      <p class="cap-poster__sub">Private by default</p>
     </div>
-    <h1 class="steady-splash__title">SteadyCap</h1>
-    <p class="steady-splash__tag">Triage tray · private</p>
   </div>
   <div class="cap-desktop-shell">
     <nav id="cap-nav-sidebar" aria-label="Module navigation"></nav>

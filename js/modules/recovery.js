@@ -80,7 +80,7 @@ const Recovery = (() => {
       if (analysis && analysis.insights) {
         analysis.insights.forEach(ins => {
           parts.push(`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
-            <span>${ins.icon}</span><span style="font-size:0.82rem;color:var(--text2);line-height:1.4">${ins.message}</span></div>`);
+            <span style="font-size:0.82rem;color:var(--text2);line-height:1.4">${ins.message}</span></div>`);
         });
       }
       if (parts.length) {
@@ -115,7 +115,7 @@ const Recovery = (() => {
           <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">${RecoveryEngine.formatDuration(m.hours)} ${partial ? '— partial recovery' : reached ? '— reached' : ''}${isHourly ? ' · hourly' : ''}</div>
           ${partial && linkSt?.note ? `<div style="font-size:0.72rem;color:var(--gold);margin-top:4px;line-height:1.4">${linkSt.note}</div>` : ''}
           ${reached || isCurrent ? `<div style="font-size:0.78rem;color:var(--text2);margin-top:6px;line-height:1.5">${m.body}</div>` : ''}
-          <div style="font-size: 0.6875rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;color:${m.level === 'scientific' ? 'var(--green)' : 'var(--gold)'}">${m.level}</div>
+          <div style="font-size: 0.6875rem;font-weight:600;letter-spacing:0.06em;margin-top:4px;color:${m.level === 'scientific' ? 'var(--green)' : 'var(--gold)'}">${m.level === 'scientific' ? 'General guidance' : 'Commonly reported'}</div>
         </div>
       </div>`;
     }).join('');
@@ -134,9 +134,8 @@ const Recovery = (() => {
       <div style="padding:0 20px;margin-bottom:12px">
         <div class="section-title" style="margin-bottom:8px">How your habits interact</div>
         ${interferences.map(c => `
-          <div class="card" style="margin-bottom:8px;border-left:3px solid ${c.severity === 'high' ? 'var(--orange)' : 'var(--gold)'}">
+          <div class="card" style="margin-bottom:8px">
             <div style="display:flex;gap:10px;align-items:flex-start">
-              <span style="font-size:1.2rem">${c.icon}</span>
               <div>
                 <div style="font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:4px">${c.title}</div>
                 <div style="font-size:0.78rem;color:var(--text2);line-height:1.5">${c.body}</div>
@@ -148,11 +147,11 @@ const Recovery = (() => {
     const wholeBodyHtml = wholeBody ? `
       <div style="padding:0 20px;margin-bottom:12px">
         <div class="card" style="background:linear-gradient(135deg,rgba(78,205,196,0.12),transparent)">
-          <div style="font-size:0.72rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Whole-body recovery</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Across all your habits</div>
           <div style="font-size:1.4rem;font-weight:800;color:var(--teal);margin-bottom:4px">${wholeBody.score}%</div>
-          <div class="t-caption">Tracking ${wholeBody.habitCount} linked habits${wholeBody.nicotineFreeHours != null ? ` · nicotine-free: ${RecoveryEngine.formatDuration(wholeBody.nicotineFreeHours)}` : ''}${wholeBody.sleepRecoveryHours != null ? ` · sleep recovery: ${RecoveryEngine.formatDuration(wholeBody.sleepRecoveryHours)}` : ''}</div>
+          <div class="t-caption">Based only on time, not a measurement. Tracking ${wholeBody.habitCount} linked habits${wholeBody.nicotineFreeHours != null ? ` · nicotine-free: ${RecoveryEngine.formatDuration(wholeBody.nicotineFreeHours)}` : ''}${wholeBody.sleepRecoveryHours != null ? ` · sleep recovery: ${RecoveryEngine.formatDuration(wholeBody.sleepRecoveryHours)}` : ''}</div>
           ${wholeBody.weakestSystems?.length ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
-            <div style="font-size: 0.6875rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Slowest healing systems</div>
+            <div style="font-size: 0.6875rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Longest to go</div>
             ${wholeBody.weakestSystems.map(s => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
               <span>${s.icon}</span><span style="font-size:0.78rem;color:var(--text2);flex:1">${s.label}</span>
               <span style="font-size:0.78rem;font-weight:700;color:var(--gold)">${s.pct}%</span>
@@ -190,11 +189,11 @@ const Recovery = (() => {
       <div style="padding:0 20px;margin-bottom:12px">
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <span style="font-size:0.78rem;font-weight:700;color:${dopStage.color};text-transform:uppercase;letter-spacing:0.06em">Dopamine: ${dopStage.name}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:${dopStage.color};text-transform:uppercase;letter-spacing:0.06em">How it can feel: ${dopStage.name}</span>
             <span style="font-size:0.75rem;color:var(--text3)">${dopProg}% through stage</span>
           </div>
           <div class="prog-bar" style="margin-bottom:12px"><div class="prog-fill" style="width:${dopProg}%;background:${dopStage.color}"></div></div>
-          ${linkedDop?.delayed ? `<div style="font-size:0.72rem;color:var(--gold);margin-bottom:8px;line-height:1.45;padding:8px 10px;background:rgba(255,214,10,0.08);border-radius:var(--r-sm)">${linkedDop.note || 'Dopamine stage reflects linked recovery across your habits.'}</div>` : ''}
+          ${linkedDop?.delayed ? `<div style="font-size:0.72rem;color:var(--gold);margin-bottom:8px;line-height:1.45;padding:8px 10px;background:rgba(255,214,10,0.08);border-radius:var(--r-sm)">${linkedDop.note || 'This stage takes your other habits into account.'}</div>` : ''}
           <div class="t-body" style="margin-bottom:10px">${dopStage.description}</div>
           <div style="font-size:0.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Symptoms</div>
           ${dopStage.symptoms.map(s=>`<div style="font-size:0.78rem;color:var(--text2);margin-bottom:4px">· ${s}</div>`).join('')}
@@ -219,6 +218,7 @@ const Recovery = (() => {
       <div style="padding:0 20px">${timelineHtml}</div>
 
       <div class="section-header"><span class="section-title">Body Systems</span></div>
+      <div style="padding:0 20px 8px"><div class="t-caption">Illustration based only on time since you quit. It does not measure your body.</div></div>
       <div class="systems-list">${systemsHtml}</div>
 
       <div style="padding:0 20px;margin-top:20px">

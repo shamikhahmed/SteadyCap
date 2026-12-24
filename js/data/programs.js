@@ -15,8 +15,8 @@ const RECOVERY_PROGRAMS = {
     weeks: [
       { week: 1, label: 'Break the puff loop', tips: ['Remove devices from your bedroom and car', 'Nicotine cravings spike — use the 5-minute rule', 'Replace morning vape with cold water + stretch', 'Log puff urges without acting on them'] },
       { week: 2, label: 'Detox your environment', tips: ['Dispose of pods, coils, and chargers', 'Avoid vape shops and vaping friends temporarily', 'Track sleep improvements in your journal', 'Use nicotine-free gum only if needed'] },
-      { week: 3, label: 'Rebuild dopamine naturally', tips: ['Exercise 20 min when cravings hit hardest', 'Reduce caffeine — it can trigger oral fixation', 'Practice box breathing: 4-4-4-4', 'Notice clearer lungs during light activity'] },
-      { week: 4, label: 'Stay vape-free long term', tips: ['Write your "why I quit" on your lock screen', 'Plan a treat funded by vape savings', 'Review relapse warning signs weekly', 'Commit to 90 days — the brain rewires by then'] },
+      { week: 3, label: 'Find other rewards', tips: ['Exercise 20 min when cravings hit hardest', 'Reduce caffeine — it can trigger oral fixation', 'Practice box breathing: 4-4-4-4', 'Notice clearer lungs during light activity'] },
+      { week: 4, label: 'Stay vape-free long term', tips: ['Write your "why I quit" on your lock screen', 'Plan a treat funded by vape savings', 'Review relapse warning signs weekly', 'Commit to 90 days — a useful goal, not a finish line'] },
     ],
   },
   nicotine_pouches: {
@@ -31,7 +31,7 @@ const RECOVERY_PROGRAMS = {
   alcohol: {
     title: '30-Day Alcohol Reset',
     weeks: [
-      { week: 1, label: 'Clear the first week', tips: ['Remove alcohol from your home', 'Plan Friday/Saturday activities without drinking', 'Tell a friend your 30-day goal', 'Track sleep quality — it improves fast'] },
+      { week: 1, label: 'Clear the first week', tips: ['If you drink heavily or every day, or get shaky, sweaty or anxious without a drink, do not stop suddenly. Speak to a doctor or alcohol service first.', 'Remove alcohol from your home', 'Plan Friday/Saturday activities without drinking', 'Tell a friend your 30-day goal', 'Track sleep quality — it improves fast'] },
       { week: 2, label: 'Find new rituals', tips: ['Replace evening drink with herbal tea or mocktail', 'Avoid bars — try cafes or walks instead', 'Notice mood stability without hangovers', 'Journal what you\'re feeling instead of numbing'] },
       { week: 3, label: 'Social confidence sober', tips: ['Practice ordering non-alcoholic drinks confidently', 'Leave events early if temptation is high', 'Use the money saved for something meaningful', 'Review your energy levels mid-afternoon'] },
       { week: 4, label: 'Decide your long-term path', tips: ['Reflect: do you want permanent sobriety or moderation?', 'Set rules if moderating — days, limits, contexts', 'Celebrate 30 days with a non-alcohol reward', 'Book a health checkup as closure'] },
@@ -40,7 +40,7 @@ const RECOVERY_PROGRAMS = {
   weed: {
     title: '30-Day Cannabis Break',
     weeks: [
-      { week: 1, label: 'Ride out withdrawal', tips: ['Sleep may be disrupted — expect vivid dreams', 'Remove paraphernalia from your space', 'Cravings peak at usual smoke times — plan alternatives', 'Exercise helps clear THC metabolites faster'] },
+      { week: 1, label: 'Ride out withdrawal', tips: ['Sleep may be disrupted — expect vivid dreams', 'Remove paraphernalia from your space', 'Cravings peak at usual smoke times — plan alternatives', 'A daily walk can help with sleep and restlessness'] },
       { week: 2, label: 'Reclaim your clarity', tips: ['Notice improved short-term memory', 'Replace evening smoke with reading or stretching', 'Avoid friends who only socialize while high', 'Track anxiety — it often drops by week 2'] },
       { week: 3, label: 'Rebuild motivation', tips: ['Set one goal you couldn\'t pursue while using', 'Practice boredom tolerance without reaching for weed', 'Journal your dreams — they\'re often vivid now', 'Celebrate clearer mornings'] },
       { week: 4, label: 'Choose your relationship with cannabis', tips: ['Decide: full quit, T-break, or strict limits', 'Write trigger plan for high-risk situations', 'Calculate money saved over 30 days', 'Set a 90-day review date'] },
@@ -133,3 +133,10 @@ function currentWeek(cleanDays) {
 
 window.RECOVERY_PROGRAMS = RECOVERY_PROGRAMS;
 window.ProgramData = { getProgram, currentWeek };
+
+/* Shown before someone sets a stop date. Sources: NHS alcohol misuse treatment,
+   NICE NG215 (medicines associated with dependence). */
+window.STOP_SAFELY = {
+  alcohol: 'If you drink heavily or every day, or get shaky, sweaty or anxious without a drink, do not stop suddenly. Speak to a doctor or alcohol service first.',
+  custom: 'If this is a medicine, a sedative such as a benzodiazepine, an opioid, or alcohol, do not stop suddenly. Speak to a doctor or pharmacist first. After a break, your usual dose can cause an overdose.',
+};

@@ -5,7 +5,7 @@
  *   node qa/release/live-smoke.mjs https://shamikhahmed.github.io/SteadyCap/
  *
  * Asserts: load + __APP_READY__, no console/pageerrors, no same-origin HTTP ≥400,
- * VERSION.json + in-app version === 2.7.0, core ios-check steps (tab bar, document
+ * VERSION.json + in-app version === 2.8.0, core ios-check steps (tab bar, document
  * scroll, sheet lock/restore, swipe-at-top does not reload).
  */
 import { webkit, devices } from '@playwright/test';

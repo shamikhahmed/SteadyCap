@@ -9,7 +9,7 @@ const Emergency = (() => {
 
   const ACTIONS = [
     { icon: '💪', label: '20 Push-Ups', desc: 'Drop and do 20 push-ups right now. Physical exertion burns off craving energy.', duration: 60 },
-    { icon: '❄️', label: 'Cold Water Face', desc: 'Fill a basin or splash cold water on your face for 30 seconds. Activates the dive reflex.', duration: 30 },
+    { icon: '❄️', label: 'Cold Water Face', desc: 'Fill a basin or splash cold water on your face for 30 seconds. Activates the dive reflex. Skip this if you have a heart condition.', duration: 30 },
     { icon: '🚶', label: 'Walk Outside', desc: 'Step outside and walk for 5 minutes. Change of environment breaks the craving cue.', duration: 300 },
     { icon: '💧', label: 'Drink Water', desc: 'Drink a full glass of water slowly. Occupies your hands and mouth, reduces craving intensity.', duration: 30 },
     { icon: '📞', label: 'Call Someone', desc: 'Call a friend or family member — anyone. Social connection is a craving interrupt.', duration: 0 },
@@ -52,7 +52,7 @@ const Emergency = (() => {
 
     screen.innerHTML = `
       <div class="emergency-screen">
-        <div class="sos-header" style="padding:calc(env(safe-area-inset-top,20px)+16px) 20px 16px">
+        <div class="sos-header" style="padding:calc(env(safe-area-inset-top, 20px) + 16px) 20px 16px">
           <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.2em;color:var(--danger)">SOS</div>
           <button type="button" onclick="Emergency._skipAll()" style="font-size:0.8rem;color:var(--label-2);background:none;border:none;cursor:pointer;min-height:44px">Skip all</button>
         </div>
@@ -164,9 +164,9 @@ const Emergency = (() => {
       : BodyEngine.getBodySystems(type, hrs)).slice(0, 3);
     return `
       <div style="width:100%">
-        <div class="t-label" style="text-align:center;margin-bottom:8px">Phase 3 · Evidence</div>
-        <div class="t-display" style="text-align:center;margin-bottom:6px">Look What's Healed</div>
-        <div style="text-align:center;font-size:0.85rem;color:var(--green);font-weight:700;margin-bottom:20px">${days} days of healing</div>
+        <div class="t-label" style="text-align:center;margin-bottom:8px">Phase 3 · Progress</div>
+        <div class="t-display" style="text-align:center;margin-bottom:6px">Look How Far You've Come</div>
+        <div style="text-align:center;font-size:0.85rem;color:var(--green);font-weight:700;margin-bottom:20px">${days} days so far</div>
         ${reached.length ? reached.map(m=>`
           <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:12px;background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.15);border-radius:var(--r-sm)">
             <span style="font-size:1.2rem">${m.icon||'✓'}</span>
@@ -175,7 +175,8 @@ const Emergency = (() => {
               <div style="font-size:0.75rem;color:var(--text2)">${m.body.substring(0,70)}…</div>
             </div>
           </div>
-        `).join('') : `<div style="color:var(--text3);font-size:0.85rem;text-align:center;margin-bottom:12px">${days} day${days === 1 ? '' : 's'} clean — healing milestones unlock as you progress.</div>`}
+        `).join('') : `<div style="color:var(--text3);font-size:0.85rem;text-align:center;margin-bottom:12px">${days} day${days === 1 ? '' : 's'} clean — milestones unlock as you progress.</div>`}
+        ${systems.length ? '<div class="t-caption" style="text-align:center;margin:14px 0 10px">Illustration based only on time since you quit. It does not measure your body.</div>' : ''}
         ${systems.map(s=>`
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
             <span>${s.icon}</span>

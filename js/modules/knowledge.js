@@ -6,6 +6,10 @@ const Knowledge = (() => {
 
   const BOOKMARK_KEY = StorageMigrate.local('steadycap_bookmarks', ['dos_bookmarks']);
 
+  function bookmarkIcon(on) {
+    return `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21z"/></svg>`;
+  }
+
   function getBookmarks() {
     try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]'); } catch (e) { return []; }
   }
@@ -21,7 +25,7 @@ const Knowledge = (() => {
     const categories = ['All', ...new Set(db.map(a => a.category))];
 
     screen.innerHTML = `
-      <div style="padding:calc(env(safe-area-inset-top,20px)+16px) 20px 16px">
+      <div style="padding:calc(env(safe-area-inset-top, 20px) + 16px) 20px 16px">
         <div class="t-title">Knowledge Base</div>
         <div class="t-caption" style="margin-top:4px">${db.length} articles · Science-backed recovery</div>
       </div>
@@ -54,7 +58,7 @@ const Knowledge = (() => {
           <div class="a-preview">${a.preview}</div>
           <div class="a-evidence">${a.evidence}</div>
         </button>
-        <button type="button" class="article-card-bookmark" aria-label="${bookmarks.includes(a.id) ? 'Remove bookmark' : 'Bookmark'}" aria-pressed="${bookmarks.includes(a.id)}" onclick="Knowledge._toggleBookmark('${a.id}')">${bookmarks.includes(a.id)?'🔖':'🏷️'}</button>
+        <button type="button" class="article-card-bookmark" aria-label="${bookmarks.includes(a.id) ? 'Remove bookmark' : 'Bookmark'}" aria-pressed="${bookmarks.includes(a.id)}" onclick="Knowledge._toggleBookmark('${a.id}')">${bookmarkIcon(bookmarks.includes(a.id))}</button>
       </div>
     `).join('');
   }
@@ -89,7 +93,7 @@ const Knowledge = (() => {
       <div class="reader-header">
         <div style="display:flex;align-items:center;justify-content:space-between">
           <button type="button" onclick="Knowledge._closeArticle()" style="background:none;border:none;color:var(--teal);font-size:0.9rem;font-weight:600;cursor:pointer">← Back</button>
-          <button type="button" onclick="Knowledge._toggleBookmark('${article.id}')" style="background:none;border:none;font-size:1.2rem;cursor:pointer" id="reader-bookmark">${bookmarks.includes(id)?'🔖':'🏷️'}</button>
+          <button type="button" onclick="Knowledge._toggleBookmark('${article.id}')" style="background:none;border:none;font-size:1.2rem;cursor:pointer" id="reader-bookmark">${bookmarkIcon(bookmarks.includes(id))}</button>
         </div>
         <div style="font-size: 0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-top:10px">${article.category}</div>
         <div style="font-size:1.2rem;font-weight:800;color:var(--text);margin-top:4px;line-height:1.3">${article.title}</div>
@@ -123,7 +127,7 @@ const Knowledge = (() => {
     else bookmarks.splice(idx, 1);
     saveBookmarks(bookmarks);
     const btn = document.getElementById('reader-bookmark');
-    if (btn) btn.textContent = bookmarks.includes(id) ? '🔖' : '🏷️';
+    if (btn) btn.innerHTML = bookmarkIcon(bookmarks.includes(id));
     const db = window.KNOWLEDGE_DB || [];
     const el = document.getElementById('kb-articles');
     if (el) el.innerHTML = buildArticleList(db);

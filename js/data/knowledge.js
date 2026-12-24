@@ -3,7 +3,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k1', category: 'Nicotine', title: 'Why Nicotine is So Hard to Quit',
     preview: 'Nicotine hijacks the brain\'s dopamine system more efficiently than almost any other substance.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>The Neuroscience of Nicotine Addiction</h2>
 <p>Nicotine binds to acetylcholine receptors in the brain and triggers a release of dopamine — the neurotransmitter associated with pleasure, motivation, and reward. This dopamine release happens within 10-20 seconds of inhaling, making nicotine one of the most rapidly reinforcing substances known.</p>
@@ -23,7 +23,7 @@ const KNOWLEDGE_DB = [
 <h2>The Science of Vaping</h2>
 <p>Vaping eliminates combustion — which removes the tar, carbon monoxide, and most carcinogens in cigarette smoke. In that sense, switching from smoking to vaping reduces immediate respiratory risk significantly. This is why the NHS recognises vaping as a smoking cessation tool.</p>
 <h3>What Vaping Still Does</h3>
-<p>Vaping still delivers nicotine — often at higher concentrations than cigarettes, especially with nicotine salt (nic salt) formulations. Nic salts deliver nicotine to the brain 2.5x faster than freebase nicotine in cigarettes. The dependency is just as real, and often stronger.</p>
+<p>Vaping still delivers nicotine — often at higher concentrations than cigarettes, especially with nicotine salt (nic salt) formulations. Nicotine salts feel smoother, so people can inhale more, and high-strength versions can deliver nicotine about as fast as a cigarette. The dependency is just as real.</p>
 <p>EVALI (e-cigarette or vaping product use-associated lung injury) emerged in 2019 as a serious concern, primarily linked to vitamin E acetate in illicit THC cartridges, but some cases involved nicotine vapes too.</p>
 <h3>Quitting Vaping</h3>
 <p>The withdrawal experience from vaping is clinically identical to smoking cessation. The same NRT (nicotine replacement therapy) strategies apply. Most people find the psychological habit (the hand-to-mouth action, the flavour, the ritual) as challenging as the chemical dependency.</p>
@@ -32,12 +32,12 @@ const KNOWLEDGE_DB = [
   {
     id: 'k3', category: 'Vaping', title: 'Nicotine Salt vs Freebase: Why Nic Salts Are More Addictive',
     preview: 'The chemistry behind why modern pod vapes are so much harder to quit than older vaping devices.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>The Nic Salt Revolution — and Its Cost</h2>
 <p>Traditional freebase nicotine in cigarettes and early vapes has a high pH, making it harsh at high concentrations. In 2015, Juul Labs introduced benzoic acid to nicotine, creating nicotine salt — a smoother formula that allows much higher nicotine concentrations (20-50mg/mL vs 3-6mg/mL in freebase vapes).</p>
 <h3>Why This Matters for Addiction</h3>
-<p>Nic salts deliver nicotine to the brain in approximately 6-7 seconds — significantly faster than cigarettes. The speed of delivery is a primary driver of addiction potential. The faster the dopamine hit, the stronger the conditioned response.</p>
+<p>High-strength nicotine salts can deliver nicotine about as fast as a cigarette. The speed of delivery is a primary driver of addiction potential. The faster the dopamine hit, the stronger the conditioned response.</p>
 <p>A 50mg/mL pod can deliver the equivalent of a pack of cigarettes in nicotine within 200-300 puffs. Many vapers far exceed this.</p>
 <h3>Recovery</h3>
 <p>The neurological recovery from nic salt dependency follows the same timeline as smoking. However, the deep conditioning from faster delivery may make psychological triggers more intense. Expect strong cravings in specific contexts (car, after food, stress) for the first 4-6 weeks.</p>
@@ -46,7 +46,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k4', category: 'Dopamine', title: 'Dopamine: The Molecule You\'ve Been Abusing',
     preview: 'Every addiction follows the same dopamine circuit. Understanding it changes how you fight it.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Your Brain's Reward System</h2>
 <p>Dopamine is a neurotransmitter primarily manufactured in the ventral tegmental area (VTA) and sent throughout the brain via the mesolimbic pathway. It is released in response to rewards — food, sex, social connection, achievement — and in anticipation of them.</p>
@@ -54,27 +54,27 @@ const KNOWLEDGE_DB = [
 <p>Addictive substances and behaviours (nicotine, pornography, gambling, social media) trigger dopamine release at a magnitude far beyond what natural rewards produce. A cigarette might spike dopamine 200% above baseline. Cocaine spikes it 350%. Compared to food (100% above baseline), these are supernormal stimuli.</p>
 <p>The brain responds by downregulating — reducing receptor sensitivity and baseline dopamine production. This creates tolerance, and it means everyday life feels grey and unrewarding. This is the hallmark of addiction.</p>
 <h3>Recovery: The Timeline</h3>
-<p>Dopamine receptor sensitivity begins recovering within 2-4 weeks of abstinence. Most people notice significant improvement in baseline motivation and pleasure at 90 days. Full recovery can take 6-18 months depending on the substance and duration of use. Exercise accelerates this process significantly.</p>
+<p>Many people notice motivation and pleasure improving over weeks to months. How fast the brain recovers is not well established, and it varies from person to person.</p>
 `
   },
   {
-    id: 'k5', category: 'Recovery', title: 'The 90-Day Rule: Why Three Months Changes Everything',
-    preview: 'The first 90 days of recovery are neurologically different from anything that comes after.',
-    evidence: 'High-quality evidence',
+    id: 'k5', category: 'Recovery', title: 'Why the First Three Months Matter',
+    preview: 'Ninety days is a useful goal, not a biological switch.',
+    evidence: 'Limited evidence',
     content: `
-<h2>Why 90 Days Is the Turning Point</h2>
-<p>Recovery research consistently identifies 90 days as a threshold for neurological change. Within this window, the brain undergoes measurable structural and functional recovery — dopamine receptor sensitivity returns, prefrontal cortex function improves, and the default mode network (responsible for self-referential thought) rebalances.</p>
+<h2>Why People Aim for 90 Days</h2>
+<p>Ninety days is a common goal, not a biological switch. Studies suggest some brain changes can recover over months or longer. It varies by substance and person, and no date marks recovery.</p>
 <h3>What Changes at 90 Days</h3>
-<p>Studies using fMRI show that at 90 days, the brain scans of former addicts begin to resemble those of people who never used the substance. White matter integrity improves. Decision-making circuits strengthen. Impulsivity decreases.</p>
-<p>Behaviourally, most people report that at 90 days, cravings have significantly reduced in frequency and intensity. The automatic nature of the urge weakens substantially.</p>
+<p>In one small study of people who had stopped using methamphetamine, some brain changes were still recovering between about 3 and 14 months. There is no scan that shows a person is recovered at day 90.</p>
+<p>Many people do report fewer and weaker cravings by then.</p>
 <h3>The Work After 90 Days</h3>
-<p>90 days is not a finish line — it is the point where recovery becomes significantly easier and the brain becomes an ally rather than an adversary. The years that follow involve consolidation, occasional cravings in high-stress periods, and the building of identity as someone who doesn't use.</p>
+<p>Ninety days is not a finish line. Cravings can still turn up, especially under stress. Keep the routines and people that helped you get this far.</p>
 `
   },
   {
     id: 'k6', category: 'Weed', title: 'Cannabis Withdrawal: What No One Warns You About',
     preview: 'Cannabis withdrawal is real, clinically recognised, and often underestimated.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Cannabis Use Disorder and Withdrawal</h2>
 <p>The idea that cannabis is "not addictive" is outdated. The DSM-5 formally recognises Cannabis Use Disorder, and physical withdrawal is listed as a diagnostic criterion since 2013.</p>
@@ -92,11 +92,11 @@ const KNOWLEDGE_DB = [
     evidence: 'Emerging evidence',
     content: `
 <h2>Pornography and Neural Adaptation</h2>
-<p>Multiple neuroimaging studies have found that heavy pornography use correlates with structural changes in the brain similar to those seen in substance addiction: reduced grey matter in the prefrontal cortex, hyperactivation of the reward circuit in response to pornographic cues, and reduced dopamine D2 receptor binding.</p>
+<p>One study of 64 men linked more hours of viewing with less grey matter in part of the reward system and a weaker response to sexual images. It could not show whether viewing caused this. The evidence is limited and debated.</p>
 <h3>The Escalation Pattern</h3>
 <p>Because the brain habituates to repeated stimuli, many users report escalation — needing increasingly novel or extreme content to achieve the same arousal response. This is classic tolerance, the hallmark of addiction.</p>
 <h3>Recovery Evidence</h3>
-<p>The research on recovery from pornography use is still emerging, but neuroplasticity evidence is clear: the brain can and does rewire. Most users report significant improvements in focus, motivation, mood, and real-world intimate relationships at the 90-day mark. The brain's reward response to normal stimuli returns gradually.</p>
+<p>Research on cutting down pornography is still emerging. Some people report better focus, mood and relationships over time, but there is no proven timetable.</p>
 <h3>A Note on Evidence</h3>
 <p>The pornography addiction field has more debate than nicotine. Some researchers dispute the addiction framing. What is agreed: heavy use is correlated with negative outcomes, and reduced use is correlated with positive ones.</p>
 `
@@ -104,7 +104,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k8', category: 'Sleep', title: 'How Every Addiction Destroys Your Sleep',
     preview: 'Every substance and behavioural addiction disrupts sleep architecture in measurable ways.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Sleep and Addiction</h2>
 <p>Sleep architecture consists of four stages — N1, N2, N3 (deep sleep), and REM — cycling approximately every 90 minutes. Addictive substances disrupt these cycles in specific, predictable ways.</p>
@@ -121,7 +121,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k9', category: 'Cravings', title: 'Urge Surfing: The Technique That Beats Cravings',
     preview: 'A mindfulness-based technique with clinical evidence for craving reduction.',
-    evidence: 'High-quality evidence',
+    evidence: 'Emerging evidence',
     content: `
 <h2>What Is Urge Surfing?</h2>
 <p>Urge surfing is a mindfulness technique developed by psychologist Alan Marlatt as part of Mindfulness-Based Relapse Prevention (MBRP). The premise is simple but powerful: instead of fighting or giving in to a craving, you observe it like a wave — letting it rise, peak, and fall without acting on it.</p>
@@ -130,7 +130,7 @@ const KNOWLEDGE_DB = [
 <h3>The Technique</h3>
 <p>When a craving hits: pause. Notice where in your body you feel it. Describe it to yourself without judgement — its intensity, location, quality. Watch it intensify, and then watch it pass. You are not your craving. You are the observer of it.</p>
 <h3>Evidence</h3>
-<p>Randomised controlled trials show urge surfing reduces craving intensity by up to 40% compared to control groups. With practice, cravings become shorter and less intense. The technique literally rewires the fear/craving response.</p>
+<p>In one trial of student smokers, brief urge-surfing practice did not lower urges, but people smoked less in the following week. Evidence is promising but limited.</p>
 `
   },
   {
@@ -152,11 +152,11 @@ const KNOWLEDGE_DB = [
   },
   {
     id: 'k11', category: 'Nicotine', title: 'Nicotine Replacement Therapy: What Works',
-    preview: 'NRT doubles your chances of quitting. Here\'s what the evidence shows for each type.',
+    preview: 'NRT raises your chances of quitting. Here\'s what the evidence shows for each type.',
     evidence: 'High-quality evidence',
     content: `
 <h2>The Evidence for NRT</h2>
-<p>Nicotine Replacement Therapy works by reducing withdrawal symptoms without the harmful chemicals in smoke or vapour. Meta-analyses show NRT approximately doubles the likelihood of successful quit attempts compared to willpower alone.</p>
+<p>Nicotine Replacement Therapy works by reducing withdrawal symptoms without the harmful chemicals in smoke or vapour. A Cochrane review found NRT raises the chance of quitting by about 50 to 60%.</p>
 <h3>Forms of NRT</h3>
 <p><strong>Patches:</strong> Slow release, 24-hour, reduces background cravings well. Less effective for acute cravings. Best for steady smokers.</p>
 <p><strong>Gum/Lozenges:</strong> Fast-acting, handles acute cravings. Technique matters — chew then park, don't chew continuously.</p>
@@ -168,7 +168,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k12', category: 'Recovery', title: 'The Habit Loop: How to Break It',
     preview: 'Charles Duhigg\'s habit loop model and how to use it to break any addiction.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Cue → Routine → Reward</h2>
 <p>Every habit — good or bad — follows a three-part neurological loop identified by MIT researchers and popularised by Charles Duhigg: a cue that triggers the brain, a routine or behaviour, and a reward that tells the brain the loop was worth remembering.</p>
@@ -183,7 +183,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k13', category: 'Recovery', title: 'Relapse: What the Research Says',
     preview: 'Relapse is part of recovery for most people. Here\'s how to make it a stepping stone, not a full stop.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Relapse Is Normal</h2>
 <p>Studies consistently show that 40-60% of people in recovery relapse at some point. This is not failure — it is the statistical reality of changing deeply ingrained neurological patterns. The average person makes several quit attempts before achieving long-term abstinence.</p>
@@ -196,26 +196,26 @@ const KNOWLEDGE_DB = [
 `
   },
   {
-    id: 'k14', category: 'Dopamine', title: 'How to Rebuild Your Dopamine System Naturally',
-    preview: 'Practical interventions with strong evidence for restoring dopamine sensitivity.',
-    evidence: 'High-quality evidence',
+    id: 'k14', category: 'Dopamine', title: 'Everyday Habits That Help You Recover',
+    preview: 'Everyday habits that can make the weeks after stopping easier.',
+    evidence: 'General guidance',
     content: `
-<h2>Natural Dopamine Restoration</h2>
-<p>After heavy addiction, the brain's dopamine system is depleted: fewer receptors, lower baseline production, blunted response to everyday rewards. Recovery is possible, but it requires active lifestyle choices — the brain doesn't restore itself in the presence of a sedentary, stimulus-rich environment.</p>
-<h3>Exercise — The Most Powerful Tool</h3>
-<p>Aerobic exercise increases dopamine synthesis and receptor density. Crucially, unlike drugs, it does this without downregulation — each session improves baseline capacity rather than depleting it. 20-30 minutes of moderate-intensity exercise produces measurable dopamine effects within hours.</p>
+<h2>Looking After Yourself</h2>
+<p>After a long habit, ordinary things can feel flat for a while. Daily routines will not cure that on their own, but they can make the weeks after stopping easier.</p>
+<h3>Exercise</h3>
+<p>Regular activity lifts mood for many people and can take the edge off a craving. A brisk 20 to 30 minute walk is enough to start.</p>
 <h3>Cold Exposure</h3>
-<p>Cold water immersion (cold showers, ice baths) increases dopamine by approximately 250% above baseline, with a sustained effect lasting several hours. This is among the largest dopamine increases of any non-pharmacological intervention.</p>
+<p>Some people find a brief cool rinse helps them feel alert. One small study found higher dopamine in the blood after an hour in 14°C water, which does not show a change in the brain. Avoid ice baths and cold plunges if you have a heart or circulation condition, and never do them alone.</p>
 <h3>Sleep</h3>
-<p>Dopamine production requires adequate sleep. Deep sleep is when the brain synthesises dopamine precursors and clears metabolic waste. Every clean night of good sleep accelerates recovery.</p>
+<p>Poor sleep makes cravings and low mood harder. Keep a regular bedtime, and expect sleep to be uneven in the first weeks.</p>
 <h3>Diet</h3>
-<p>Tyrosine (dopamine precursor) is found in eggs, dairy, meat, legumes, and nuts. Omega-3 fatty acids support dopamine receptor health. Magnesium deficiency is linked to reduced dopamine function.</p>
+<p>Regular, balanced meals help keep energy and mood steady. No food or supplement has been shown to restore dopamine after a habit.</p>
 `
   },
   {
     id: 'k15', category: 'Social Media', title: 'Social Media and the Attention Economy',
     preview: 'How social media apps are engineered to create addiction — and how to take back control.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Designed for Addiction</h2>
 <p>Social media platforms are optimised for one metric: time on platform. To maximise this, they apply the same behavioural conditioning principles used in slot machines — variable reward schedules. You scroll to find something rewarding, but the reward comes unpredictably, which is the most powerful conditioning schedule known in psychology.</p>
@@ -230,7 +230,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k16', category: 'Cravings', title: 'The 4-7-8 Breathing Technique',
     preview: 'A simple breathing exercise that activates your parasympathetic nervous system within seconds.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>4-7-8 Breathing</h2>
 <p>The 4-7-8 technique was popularised by Dr Andrew Weil and is based on pranayama breathing from yoga tradition. It activates the parasympathetic nervous system — the body's "rest and digest" state — which directly counteracts the fight-or-flight stress response that drives cravings.</p>
@@ -239,13 +239,13 @@ const KNOWLEDGE_DB = [
 <h3>Why It Works</h3>
 <p>The extended exhale activates the vagus nerve, triggering parasympathetic response. Heart rate slows. Cortisol drops. The physiological stress state that makes cravings feel urgent is directly interrupted. This is not relaxation theatre — it is neurological intervention.</p>
 <h3>The Evidence</h3>
-<p>Controlled breathing techniques show robust evidence for reducing acute anxiety, stress, and craving intensity. They are now a standard component of addiction treatment protocols.</p>
+<p>Slow breathing can help some people feel calmer. Evidence for reducing cravings is limited.</p>
 `
   },
   {
     id: 'k17', category: 'Shisha', title: 'Shisha: The Most Underestimated Harm',
     preview: 'Shisha is widely perceived as safer than cigarettes. The data says otherwise.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>The Shisha Myth</h2>
 <p>The water pipe (shisha, hookah, narghile) is widely perceived as safer than cigarettes because the smoke passes through water. This is a misconception with serious health consequences.</p>
@@ -262,7 +262,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k18', category: 'Recovery', title: 'Building Your Recovery Environment',
     preview: 'The environment you live in determines more of your recovery success than willpower does.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Environment as Architecture</h2>
 <p>Behavioural research consistently shows that environment — physical, social, and digital — is a more powerful determinant of behaviour than conscious willpower. This is not an excuse; it is intelligence you can use.</p>
@@ -294,7 +294,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k20', category: 'Weed', title: 'Cannabis and Mental Health: The Current Evidence',
     preview: 'What the research shows about cannabis, anxiety, depression, and psychosis risk.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Cannabis and the Mind</h2>
 <p>Cannabis has complex effects on mental health that depend on frequency of use, potency, age of onset, and individual genetic vulnerability. The relationship is not simple.</p>
@@ -311,7 +311,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k21', category: 'Recovery', title: 'The Neuroscience of Willpower',
     preview: 'Willpower is a finite resource — but it can be trained. Here\'s how.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Ego Depletion and the Glucose Model</h2>
 <p>Early willpower research by Roy Baumeister proposed the "ego depletion" model — willpower is a finite resource that gets used up. While some aspects of this model have been contested, the practical insight holds: making multiple decisions or resisting multiple urges in a day depletes cognitive resources available for later decisions.</p>
@@ -326,7 +326,7 @@ const KNOWLEDGE_DB = [
   {
     id: 'k22', category: 'Caffeine', title: 'Caffeine Dependency: The Most Accepted Addiction',
     preview: 'Caffeine is the world\'s most widely used psychoactive drug. Here\'s the full picture.',
-    evidence: 'High-quality evidence',
+    evidence: 'General guidance',
     content: `
 <h2>Caffeine: The Socially Acceptable Addiction</h2>
 <p>Caffeine is consumed by approximately 80% of the world's adult population daily. It is the most widely consumed psychoactive substance on earth. Its mechanism is well understood: caffeine blocks adenosine receptors in the brain, preventing the buildup of tiredness signal and increasing alertness.</p>

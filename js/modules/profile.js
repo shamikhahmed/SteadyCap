@@ -40,7 +40,7 @@ const Profile = (() => {
           <div><div class="t-label">Days free</div><div style="font-size:1.3rem;font-weight:800;color:var(--text)">${days}</div></div>
           <div><div class="t-label">Relapses</div><div style="font-size:1.3rem;font-weight:800;color:var(--text)">${relapses}</div></div>
           ${fin.hasCost?`<div><div class="t-label">Saved</div><div style="font-size:1.3rem;font-weight:800;color:var(--green)">${sym}${fin.savedTotal.toFixed(2)}</div></div>`:''}
-          <div><div class="t-label">Body Score</div><div style="font-size:1.3rem;font-weight:800;color:var(--teal)">${bodyScore}%</div></div>
+          <div><div class="t-label">Time milestone</div><div style="font-size:1.3rem;font-weight:800;color:var(--teal)">${bodyScore}%</div></div>
         </div>
         <button type="button" class="btn btn-ghost" style="font-size:0.78rem;padding:10px 16px;width:100%" onclick="Profile._editHabit('${h.id}',${h.isCustom})">Edit Habit Config</button>
       </div>`;
@@ -444,6 +444,7 @@ const Profile = (() => {
       <div style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);display:flex;align-items:flex-end" onclick="if(event.target===this)Profile._closeModal()">
         <div style="background:var(--bg3);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:80vh;overflow-y:auto">
           <div class="t-heading" style="margin-bottom:16px">${hCfg.icon} ${hCfg.name}</div>
+          ${window.STOP_SAFELY?.[type] ? `<div class="safety-note" role="note">${window.STOP_SAFELY[type]}</div>` : ''}
           <div class="ob-field">
             <div class="ob-label">Quit date</div>
             <input class="ob-input" type="datetime-local" id="add-quit" value="${now}">
@@ -624,6 +625,7 @@ const Profile = (() => {
         <div style="background:var(--bg3);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));width:100%">
           <div class="t-heading" style="margin-bottom:16px">Custom Habit</div>
           <div class="ob-field"><div class="ob-label">Habit name</div><input class="ob-input" id="custom-name" placeholder="e.g. Nail biting"></div>
+          <div class="safety-note" role="note">${window.STOP_SAFELY?.custom || ''}</div>
           <div class="ob-field"><div class="ob-label">Icon</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">${icons.map(i => `<button type="button" onclick="Profile._pickIcon('${i}')" class="habit-chip" style="padding:8px 12px;cursor:pointer;min-width:44px;min-height:44px" id="icon-${i}" aria-label="Icon ${i}">${i}</button>`).join('')}</div>
             <input type="hidden" id="custom-icon" value="✨">

@@ -27,28 +27,7 @@ const Onboarding = (() => {
   }
 
   function buildWelcome() {
-    return `<div class="ob-screen" style="text-align:center;padding:0 28px;justify-content:center;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:0">
-      <div class="ob-welcome-mark" aria-hidden="true">SC</div>
-      <div class="ob-logo" style="font-size:26px;margin-bottom:12px">SteadyCap</div>
-      <div class="ob-title" style="font-size:28px;font-weight:900;letter-spacing:-0.03em;margin-bottom:14px;line-height:1.2">Recovery is a system, not a count.</div>
-      <div class="ob-sub" style="font-size:16px;line-height:1.6;max-width:300px;margin-bottom:36px">This app tracks your progress — no judgment. Every day counts. Even the hard ones.</div>
-      <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-bottom:24px">
-        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,150,80,0.08);border:1px solid rgba(255,150,80,0.2);border-radius:14px;padding:14px 16px">
-          <span class="ob-feat-tag">Private</span>
-          <span style="font-size:13px;color:var(--text2)">Private by default — your data never leaves this device</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,150,80,0.08);border:1px solid rgba(255,150,80,0.2);border-radius:14px;padding:14px 16px">
-          <span class="ob-feat-tag">Forecast</span>
-          <span style="font-size:13px;color:var(--text2)">Craving forecasts that actually predict hard moments</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,150,80,0.08);border:1px solid rgba(255,150,80,0.2);border-radius:14px;padding:14px 16px">
-          <span class="ob-feat-tag">SOS</span>
-          <span style="font-size:13px;color:var(--text2)">5-phase SOS when you need it most — works offline</span>
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="Onboarding._goToStep1()" style="width:100%;max-width:320px;padding:16px;font-size:16px;font-weight:700;border-radius:16px">I'm ready to start →</button>
-      <p style="font-size:12px;color:var(--text3);margin-top:14px">Takes about 90 seconds</p>
-    </div>`;
+    return `<div class="cap-poster cap-poster--page"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">SteadyCap</p><h1 class="cap-poster__line">Find your level again.</h1><p class="cap-poster__sub">Track habits, medicines and hard moments without judgement. SOS help works offline, and your data never leaves this device.</p><button type="button" class="cap-poster__go" onclick="Onboarding._goToStep1()">I’m ready to start</button></div></div>`;
   }
 
   function buildStep1() {
@@ -84,6 +63,7 @@ const Onboarding = (() => {
           <span style="font-size:1.6rem">${h.icon}</span>
           <span class="t-heading">${h.name}</span>
         </div>
+        ${window.STOP_SAFELY?.[key] ? `<div class="safety-note" role="note">${window.STOP_SAFELY[key]}</div>` : ''}
         <div class="ob-field">
           <div class="ob-label">When did you last use it?</div>
           <input class="ob-input" type="datetime-local" id="quit_${key}"

@@ -1,10 +1,13 @@
 'use strict';
-const CACHE = 'steadycap-v70';
+const CACHE = 'steadycap-v71';
 const ASSETS = [
   './css/capricorn-core.css',
   './',
   './index.html',
   './manifest.json',
+  './css/cap-poster.css',
+  './assets/welcome.webp',
+  './assets/scene.webp',
   './css/tokens.css',
   './css/app.css',
   './css/cascade.css',

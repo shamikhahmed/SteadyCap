@@ -1,6 +1,6 @@
 # SteadyCap
 
-**Version:** 2.7.0
+**Version:** 2.8.0
 **Personal recovery companion — by Capricorn Systems.** Habits, daily routines, medicines, recovery timelines, emergency SOS, journal, and trigger intelligence.
 
 🔗 **Live:** https://shamikhahmed.github.io/SteadyCap/  
@@ -98,7 +98,7 @@ Built by Shamikh Ahmed.
 
 ## Screen gallery
 
-> Latest Playwright matrix: **14** shots (7 screens × mobile/desktop) · v2.7.0 · captured **2026-11-26** (post-motion craft) → `docs/screenshots/gallery/`
+> Latest Playwright matrix: **14** shots (7 screens × mobile/desktop) · v2.8.0 · captured **2026-11-26** (post-motion craft) → `docs/screenshots/gallery/`
 
 ```bash
 npm run gallery        # regenerate docs/screenshots/gallery/ (14 shots)

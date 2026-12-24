@@ -151,13 +151,16 @@ const TriggerEngine = (() => {
       const days = Math.floor((Date.now() - new Date(primaryHabit.quitTime).getTime()) / 86400000);
       const type = primaryHabit.type;
       if ((type === 'smoking' || type === 'vape' || type === 'nicotine_pouches') && days >= 1 && days <= 4) {
-        withdrawalWarning = `Day ${days} is peak nicotine withdrawal. Cravings are most intense now and will reduce significantly after day 4.`;
+        withdrawalWarning = `Day ${days} is peak nicotine withdrawal. Cravings are often strongest in the first days and usually ease over the next few weeks.`;
       }
       if (type === 'porn' && days >= 7 && days <= 21) {
-        withdrawalWarning = `Week 2-3 is the flatline period. Low motivation and mood are normal and temporary.`;
+        withdrawalWarning = `Some people report low mood or motivation around now. If it lasts or feels unmanageable, speak to a doctor.`;
       }
       if (type === 'weed' && days >= 1 && days <= 7) {
         withdrawalWarning = `First week cannabis withdrawal — sleep disruption and irritability are expected and will pass.`;
+      }
+      if (type === 'alcohol' && days <= 10) {
+        withdrawalWarning = 'If you were drinking heavily or daily, stopping suddenly can be dangerous. Get medical advice before you stop, or if you have symptoms. A seizure, confusion, fever, hallucinations or an irregular heartbeat is an emergency: contact emergency services now.';
       }
     }
 

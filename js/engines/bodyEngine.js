@@ -93,6 +93,8 @@ const BodyEngine = (() => {
     ],
   };
 
+  const UNSUPPORTED = new Set(['dopamine', 'heavy_metals', 'hair', 'willpower']);
+
   function interpolate(curve, hours) {
     if (!curve || curve.length === 0) return 0;
     if (hours <= curve[0][0]) return curve[0][1];
@@ -108,7 +110,8 @@ const BodyEngine = (() => {
 
   function getBodySystems(habitType, hoursClean) {
     const systems = BODY_SYSTEMS[habitType] || BODY_SYSTEMS.smoking;
-    return systems.map(s => ({
+    /* No measurement or source supports these as body readings. */
+    return systems.filter(s => !UNSUPPORTED.has(s.system)).map(s => ({
       ...s,
       pct: Math.round(interpolate(s.curve, hoursClean)),
     }));

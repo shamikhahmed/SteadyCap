@@ -10,11 +10,11 @@ const RecoveryEngine = (() => {
 
   function recoveryPhase(hours) {
     /* colour = theme AA signal tokens (text + dots); not bright SCBrand fills. */
-    if (hours < 72) return { name: 'Withdrawal', color: 'var(--signal-red)', description: 'Your body is clearing the substance. Cravings are most intense now. This is temporary.' };
-    if (hours < 336) return { name: 'Adjustment', color: 'var(--signal-orange)', description: 'Physical withdrawal easing. Your brain is starting to recalibrate its reward system.' };
-    if (hours < 1344) return { name: 'Recalibration', color: 'var(--signal-gold)', description: 'Dopamine receptors recovering sensitivity. Everyday rewards becoming meaningful again.' };
-    if (hours < 4320) return { name: 'Stabilisation', color: 'var(--signal-teal)', description: 'Neural pathways rewiring. Cravings less frequent and less intense. Momentum building.' };
-    return { name: 'Optimisation', color: 'var(--signal-green)', description: 'You have done the hard work. Your recovery is self-sustaining. This is your new baseline.' };
+    if (hours < 72) return { name: 'Withdrawal', color: 'var(--signal-red)', description: 'The first days are often the hardest, and cravings are common. If you are stopping alcohol, sedatives or opioids, get medical advice: withdrawal can be serious.' };
+    if (hours < 336) return { name: 'Adjustment', color: 'var(--signal-orange)', description: 'The first withdrawal often eases around now. Sleep and mood can still go up and down.' };
+    if (hours < 1344) return { name: 'Recalibration', color: 'var(--signal-gold)', description: 'Many people notice everyday things feeling more rewarding again. The pace varies from person to person.' };
+    if (hours < 4320) return { name: 'Stabilisation', color: 'var(--signal-teal)', description: 'Cravings are often less frequent and less intense by now. Your new routine is taking hold.' };
+    return { name: 'Optimisation', color: 'var(--signal-green)', description: 'You have done the hard work. Keep the routines and support that got you here.' };
   }
 
   function getTimeline(habitType) {
