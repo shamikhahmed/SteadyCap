@@ -73,8 +73,11 @@ const State = (() => {
     save();
   }
 
-  function todayKey() {
-    return new Date().toISOString().slice(0, 10);
+  /* The person's own calendar day. UTC would file a 2 am entry in Karachi under yesterday. */
+  function todayKey(date) {
+    const d = date || new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 
   function getDailyLog(date) {

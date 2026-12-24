@@ -169,7 +169,7 @@ const Emergency = (() => {
         <div style="text-align:center;font-size:0.85rem;color:var(--green);font-weight:700;margin-bottom:20px">${days} days so far</div>
         ${reached.length ? reached.map(m=>`
           <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:12px;background:rgba(6,214,160,0.06);border:1px solid rgba(6,214,160,0.15);border-radius:var(--r-sm)">
-            <span style="font-size:1.2rem">${m.icon||'✓'}</span>
+            <span class="sc-icon-slot">${SCIcon.draw(m.icon || 'check')}</span>
             <div>
               <div style="font-size:0.85rem;font-weight:700;color:var(--text)">${m.title}</div>
               <div style="font-size:0.75rem;color:var(--text2)">${m.body.substring(0,70)}…</div>
@@ -179,7 +179,7 @@ const Emergency = (() => {
         ${systems.length ? '<div class="t-caption" style="text-align:center;margin:14px 0 10px">Illustration based only on time since you quit. It does not measure your body.</div>' : ''}
         ${systems.map(s=>`
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <span>${s.icon}</span>
+            <span class="sc-icon-slot">${SCIcon.draw(s.icon, 18)}</span>
             <span style="font-size:0.75rem;color:var(--text2);width:80px">${s.label}</span>
             <div style="flex:1;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden">
               <div style="height:100%;background:var(--green);border-radius:2px;width:${s.pct}%"></div>
@@ -197,7 +197,7 @@ const Emergency = (() => {
       <div style="text-align:center;width:100%">
         <div class="t-label" style="margin-bottom:8px">Phase 4 · Act</div>
         <div class="t-display" style="margin-bottom:6px">Do This Now</div>
-        <div style="font-size:3rem;margin-bottom:12px">${action.icon}</div>
+        <div style="font-size:3rem;margin-bottom:12px">${SCIcon.draw(action.icon, 56)}</div>
         <div style="font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:12px">${action.label}</div>
         <div style="font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:20px">${action.desc}</div>
         ${action.duration ? `<div id="action-timer" style="font-size:2rem;font-weight:800;color:var(--teal)">${action.duration}s</div>` : ''}

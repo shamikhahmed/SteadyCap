@@ -17,7 +17,7 @@ const Journal = (() => {
 
   function saveEntry(text, mood, triggers) {
     const entries = getEntries();
-    const today = new Date().toISOString().split('T')[0];
+    const today = State.todayKey();
     const existing = entries.findIndex(e => e.date === today);
     const entry = { date: today, text: (text || '').trim(), mood: mood || null, triggers: triggers || [], ts: Date.now() };
     if (existing >= 0) entries[existing] = entry;
@@ -27,7 +27,7 @@ const Journal = (() => {
   }
 
   function getTodayEntry() {
-    const today = new Date().toISOString().split('T')[0];
+    const today = State.todayKey();
     return getEntries().find(e => e.date === today) || null;
   }
 
@@ -39,7 +39,7 @@ const Journal = (() => {
     for (let i = 0; i < 365; i++) {
       const d = new Date(today);
       d.setDate(d.getDate() - i);
-      const ds = d.toISOString().split('T')[0];
+      const ds = State.todayKey(d);
       if (entries.find(e => e.date === ds)) streak++;
       else break;
     }
@@ -130,13 +130,13 @@ const Journal = (() => {
     const screen = document.getElementById('screen-journal');
     if (!screen) return;
     const entries = getEntries();
-    const today = new Date().toISOString().split('T')[0];
+    const today = State.todayKey();
 
     screen.innerHTML = `
     <div style="padding-bottom:20px;">
       <div style="padding:calc(env(safe-area-inset-top,20px) + 20px) 20px 12px;">
         <button type="button" class="btn btn-ghost" style="min-height:44px;padding:10px 14px;margin-bottom:12px;font-size:0.88rem;font-weight:600" onclick="Navigation.go('dashboard')">← Back to Today</button>
-        <div class="t-label t-dim">JOURNAL HISTORY</div>
+        <div class="t-label t-dim">Journal</div>
         <div class="t-title" style="margin-top:4px;">Past entries</div>
       </div>
 
@@ -152,7 +152,7 @@ const Journal = (() => {
           <div style="padding:14px 16px;background:var(--glass);border:1px solid var(--border);border-radius:var(--r-sm);">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <div class="t-caption">${dateStr}</div>
-              ${mood ? `<div style="font-size:0.9rem;">${mood.emoji}</div>` : ''}
+              ${mood ? `<div class="journal-mood">${mood.svg}<span>${mood.label}</span></div>` : ''}
             </div>
             <div style="font-size:0.85rem;color:var(--text2);line-height:1.5;">${escapeHtml(e.text || '—')}</div>
           </div>`;

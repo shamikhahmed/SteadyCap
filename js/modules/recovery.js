@@ -93,7 +93,7 @@ const Recovery = (() => {
         ${habits.map(h => {
           const hc = State.habitConfig(h.type, h.isCustom, h);
           const active = h.id === currentHabitId;
-          return `<button type="button" class="cap-tab${active ? ' on' : ''}" role="tab" aria-selected="${active}" onclick="Recovery.selectHabit('${h.id}')">${hc.icon||''} ${hc.name||h.type}</button>`;
+          return `<button type="button" class="cap-tab${active ? ' on' : ''}" role="tab" aria-selected="${active}" onclick="Recovery.selectHabit('${h.id}')">${SCIcon.draw(hc.icon, 18)} ${hc.name||h.type}</button>`;
         }).join('')}
       </div>` : '';
 
@@ -123,8 +123,8 @@ const Recovery = (() => {
     const systemsHtml = systems.map(s => {
       const col = s.capped ? 'var(--gold)' : s.pct > 70 ? 'var(--green)' : s.pct > 40 ? 'var(--teal)' : 'var(--orange)';
       return `<div class="system-row" title="${s.capped && s.capReason ? s.capReason.replace(/"/g, '&quot;') : ''}">
-        <span class="system-icon">${s.icon}</span>
-        <span class="system-label">${s.label}${s.capped ? ' <span style="color:var(--gold);font-size: 0.6875rem">⚠ linked</span>' : ''}</span>
+        <span class="system-icon">${SCIcon.draw(s.icon, 18)}</span>
+        <span class="system-label">${s.label}${s.capped ? ' <span style="color:var(--gold);font-size: 0.6875rem">linked</span>' : ''}</span>
         <div class="system-bar"><div class="system-fill" style="width:${s.pct}%;background:${col}"></div></div>
         <span class="system-pct" style="color:${col}">${s.pct}%</span>
       </div>`;
@@ -153,7 +153,7 @@ const Recovery = (() => {
           ${wholeBody.weakestSystems?.length ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
             <div style="font-size: 0.6875rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Longest to go</div>
             ${wholeBody.weakestSystems.map(s => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-              <span>${s.icon}</span><span style="font-size:0.78rem;color:var(--text2);flex:1">${s.label}</span>
+              <span class="sc-icon-slot">${SCIcon.draw(s.icon, 18)}</span><span style="font-size:0.78rem;color:var(--text2);flex:1">${s.label}</span>
               <span style="font-size:0.78rem;font-weight:700;color:var(--gold)">${s.pct}%</span>
             </div>`).join('')}
           </div>` : ''}
@@ -163,7 +163,7 @@ const Recovery = (() => {
     screen.innerHTML = `
       <div style="padding:calc(env(safe-area-inset-top,20px) + 16px) 20px 16px;border-bottom:1px solid var(--border)">
         <div style="display:flex;align-items:center;gap:12px">
-          <span style="font-size:2rem">${hCfg.icon||'✨'}</span>
+          <span class="sc-icon-slot">${SCIcon.draw(hCfg.icon, 32)}</span>
           <div>
             <div class="t-title">${hCfg.name||habit.type}</div>
             <div class="t-caption">${days}d ${Math.floor(hrs%24)}h clean</div>

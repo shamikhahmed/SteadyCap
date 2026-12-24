@@ -90,13 +90,20 @@ const SteadyDemo = (() => {
     try {
       const existing = JSON.parse(localStorage.getItem(journalKey) || '[]');
       if (force || !Array.isArray(existing) || !existing.length) {
+        const SAMPLE_NOTES = [
+          'Slept better. Coffee without a cigarette felt odd, then fine.',
+          'Long meeting, strong urge at four. Walked round the block twice.',
+          'Quiet day. Did not think about it until evening.',
+          'Dinner with friends who smoke. Sat at the other end of the table.',
+          'Told my brother I quit. He was kind about it.',
+        ];
         const journalEntries = [];
         for (let i = 0; i < 12; i++) {
           const d = new Date(now - i * day);
-          const ds = d.toISOString().slice(0, 10);
+          const ds = State.todayKey(d);
           journalEntries.push({
             date: ds,
-            text: i === 0 ? 'Cravings peaked after work but I walked instead.' : 'Day ' + (12 - i) + ' — staying accountable.',
+            text: i === 0 ? 'Cravings peaked after work but I walked instead.' : SAMPLE_NOTES[(i - 1) % SAMPLE_NOTES.length],
             mood: ['strong', 'ok', 'hard', 'ok'][i % 4],
             triggers: [['Stress', 'Night'], ['Work'], ['Boredom', 'Evening'], ['Social']][i % 4],
             ts: d.getTime(),

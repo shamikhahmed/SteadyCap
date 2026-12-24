@@ -7,7 +7,7 @@
 Personal recovery companion — habits, medicines, SOS/emergency, knowledge. (Never “…OS” in user-facing copy — G-3.)
 
 ## Facts
-**Version:** 2.8.0  
+**Version:** 2.8.1  
 **SW cache:** `steadycap-v71` (register `sw.js?v=70`)  
 **Live:** https://shamikhahmed.github.io/SteadyCap/  
 **Repo:** https://github.com/shamikhahmed/SteadyCap  

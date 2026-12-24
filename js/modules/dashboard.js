@@ -58,7 +58,7 @@ const Dashboard = (() => {
             <div class="due-row__label">${item.label}</div>
             <div class="due-row__sub">${item.sub || ''}</div>
           </div>
-          <span class="due-row__done-mark">Done</span>
+          <span class="due-row__done-mark">Cleared for today</span>
         </div>`;
       }
       return `<div class="due-row${item.overdue ? ' due-row--overdue' : ''}">

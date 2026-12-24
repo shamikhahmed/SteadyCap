@@ -1,3 +1,11 @@
+## [2.8.1] — 2026-12-24 · One object per app
+
+- Journal history shows how each day felt. It used to print "undefined".
+- Your day changes at your own midnight. Entries and medicines logged after midnight went to the day before in some countries.
+- Skipping a medicine no longer reads "Done". It says "Cleared for today".
+- One line-drawn icon set replaces emoji on every screen.
+- Headings, cards and rows on Today share one edge.
+
 ## [2.8.0] — 2026-12-24 · One object per app
 
 - Safety: a clear note now says not to stop alcohol, sedatives or opioids suddenly without medical advice, before a stop date is set, in the first ten days, and at the start of the timeline.

@@ -33,7 +33,7 @@ const Profile = (() => {
       }
       return `<div class="card" style="margin-bottom:10px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-          <span style="font-size:1.4rem">${escapeHtml(hCfg.icon||'✨')}</span>
+          <span style="font-size:1.4rem">${SCIcon.draw(hCfg.icon)}</span>
           <div class="t-heading">${escapeHtml(hCfg.name||h.type)}</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
@@ -42,22 +42,22 @@ const Profile = (() => {
           ${fin.hasCost?`<div><div class="t-label">Saved</div><div style="font-size:1.3rem;font-weight:800;color:var(--green)">${sym}${fin.savedTotal.toFixed(2)}</div></div>`:''}
           <div><div class="t-label">Time milestone</div><div style="font-size:1.3rem;font-weight:800;color:var(--teal)">${bodyScore}%</div></div>
         </div>
-        <button type="button" class="btn btn-ghost" style="font-size:0.78rem;padding:10px 16px;width:100%" onclick="Profile._editHabit('${h.id}',${h.isCustom})">Edit Habit Config</button>
+        <button type="button" class="btn btn-ghost" style="font-size:0.78rem;padding:10px 16px;width:100%" onclick="Profile._editHabit('${h.id}',${h.isCustom})">Edit habit</button>
       </div>`;
     }).join('');
 
     const medsHtml = medicines.map(m => `
       <div class="card profile-item-card" style="margin-bottom:8px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div><span style="font-size:1.1rem">💊</span> <strong>${escapeHtml(m.name)}</strong></div>
+          <div><span class="sc-icon-slot">${SCIcon.draw('pill', 20)}</span> <strong>${escapeHtml(m.name)}</strong></div>
           <button type="button" role="switch" aria-checked="${!!m.enabled}" aria-label="${escapeHtml(m.name)} reminders" onclick="Profile._toggleMed('${m.id}')" style="width:40px;height:24px;padding:0;background:${m.enabled?'var(--green)':'var(--bg2)'};border-radius:12px;position:relative;cursor:pointer;border:1px solid var(--border)">
             <span style="position:absolute;top:2px;${m.enabled?'right:2px':'left:2px'};width:18px;height:18px;border-radius:50%;background:white;transition:all 0.2s"></span>
           </button>
         </div>
         <div class="t-caption">${escapeHtml(m.dose || '—')} · ${m.schedule === 'as_needed' ? 'As needed' : escapeHtml((m.times || []).join(', '))}</div>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <button type="button" class="btn btn-ghost" style="flex:1;font-size:0.75rem;padding:8px" onclick="Profile._editMed('${m.id}')">Edit</button>
-          <button type="button" class="btn btn-danger" style="font-size:0.75rem;padding:8px;min-height:44px" onclick="Profile._removeMed('${m.id}')">Remove</button>
+          <button type="button" class="btn btn-ghost" style="flex:1;width:auto;font-size:0.8rem;padding:8px;min-height:44px" onclick="Profile._editMed('${m.id}')">Edit</button>
+          <button type="button" class="btn btn-danger" style="flex:1;width:auto;font-size:0.8rem;padding:8px;min-height:44px" onclick="Profile._removeMed('${m.id}')">Remove</button>
         </div>
       </div>
     `).join('') || '<div class="t-caption t-dim" style="padding:0 20px 8px">No medicines added yet.</div>';
@@ -78,7 +78,7 @@ const Profile = (() => {
         </div>`;
       };
       return `<div class="card" style="margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span>${icon}</span><span class="t-heading">${label}</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="sc-icon-slot">${SCIcon.draw(icon, 20)}</span><span class="t-heading">${label}</span></div>
         ${slotHtml('am', 'AM')}
         ${slotHtml('pm', 'PM')}
         ${slotHtml('weekly', 'Weekly')}
@@ -95,11 +95,11 @@ const Profile = (() => {
       <div class="stat-grid">
         <div class="stat-cell">
           <div class="stat-val" style="color:var(--orange)">${totalDays}</div>
-          <div class="stat-label">Total Days</div>
+          <div class="stat-label">Total days</div>
         </div>
         <div class="stat-cell">
           <div class="stat-val" style="color:var(--green)">${sym}${totalSaved.toFixed(0)}</div>
-          <div class="stat-label">Total Saved</div>
+          <div class="stat-label">Total saved</div>
         </div>
         <div class="stat-cell">
           <div class="stat-val" style="color:var(--teal)">${cravingsSurvived}</div>
@@ -213,7 +213,7 @@ const Profile = (() => {
             { id: 'transplant', icon: '🏥', label: 'Hair transplant' },
           ].map(t => `
             <button type="button" aria-pressed="${hairTreatment===t.id}" aria-label="${t.label}" onclick="Profile._setHairTreatment('${t.id}')" style="padding:12px 8px;background:${hairTreatment===t.id ? 'rgba(255,107,53,0.12)' : 'var(--glass)'};border:1px solid ${hairTreatment===t.id ? 'var(--orange)' : 'var(--border)'};border-radius:var(--r-sm);cursor:pointer;touch-action:manipulation;text-align:center;min-height:44px;width:100%;color:inherit;font:inherit">
-              <div style="font-size:1.2rem;margin-bottom:4px" aria-hidden="true">${t.icon}</div>
+              <div style="font-size:1.2rem;margin-bottom:4px" aria-hidden="true">${SCIcon.draw(t.icon)}</div>
               <div style="font-size:0.7rem;font-weight:600;color:${hairTreatment===t.id ? 'var(--orange)' : 'var(--text2)'}">${t.label}</div>
             </button>
           `).join('')}
@@ -348,7 +348,7 @@ const Profile = (() => {
       <div style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);display:flex;align-items:flex-end" onclick="if(event.target===this)Profile._closeModal()">
         <div role="dialog" aria-modal="true" aria-label="Edit ${hCfg.name}" style="background:var(--bg3);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:80vh;overflow-y:auto">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-            <div class="t-heading" id="profile-edit-title">${hCfg.icon} ${hCfg.name}</div>
+            <div class="t-heading" id="profile-edit-title"><span class="sc-icon-slot">${SCIcon.draw(hCfg.icon)}</span> ${hCfg.name}</div>
             <button type="button" onclick="Profile._closeModal()" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;min-width:44px;min-height:44px" aria-label="Close">✕</button>
           </div>
           <div class="ob-field">
@@ -422,7 +422,7 @@ const Profile = (() => {
           <div class="habit-grid">
             ${available.map(([k,h])=>`
               <button type="button" class="habit-chip" onclick="Profile._startAddHabit('${k}')">
-                <span class="habit-chip-icon" aria-hidden="true">${h.icon}</span>
+                <span class="habit-chip-icon" aria-hidden="true">${SCIcon.draw(h.icon)}</span>
                 <span class="habit-chip-name">${h.name}</span>
               </button>
             `).join('')}
@@ -443,7 +443,7 @@ const Profile = (() => {
     modal.innerHTML = `
       <div style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);display:flex;align-items:flex-end" onclick="if(event.target===this)Profile._closeModal()">
         <div style="background:var(--bg3);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:80vh;overflow-y:auto">
-          <div class="t-heading" style="margin-bottom:16px">${hCfg.icon} ${hCfg.name}</div>
+          <div class="t-heading" style="margin-bottom:16px"><span class="sc-icon-slot">${SCIcon.draw(hCfg.icon)}</span> ${hCfg.name}</div>
           ${window.STOP_SAFELY?.[type] ? `<div class="safety-note" role="note">${window.STOP_SAFELY[type]}</div>` : ''}
           <div class="ob-field">
             <div class="ob-label">Quit date</div>
@@ -627,7 +627,7 @@ const Profile = (() => {
           <div class="ob-field"><div class="ob-label">Habit name</div><input class="ob-input" id="custom-name" placeholder="e.g. Nail biting"></div>
           <div class="safety-note" role="note">${window.STOP_SAFELY?.custom || ''}</div>
           <div class="ob-field"><div class="ob-label">Icon</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">${icons.map(i => `<button type="button" onclick="Profile._pickIcon('${i}')" class="habit-chip" style="padding:8px 12px;cursor:pointer;min-width:44px;min-height:44px" id="icon-${i}" aria-label="Icon ${i}">${i}</button>`).join('')}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">${icons.map((i, n) => `<button type="button" onclick="Profile._pickIcon('${i}')" class="habit-chip" style="padding:8px 12px;cursor:pointer;min-width:44px;min-height:44px" id="icon-${i}" aria-label="Icon ${n + 1}">${SCIcon.draw(i)}</button>`).join('')}</div>
             <input type="hidden" id="custom-icon" value="✨">
           </div>
           <div class="ob-field"><div class="ob-label">Quit date</div><input class="ob-input" type="datetime-local" id="custom-quit" value="${DateTimeLocal.nowInputValue()}"></div>
@@ -664,7 +664,7 @@ const Profile = (() => {
     modal.innerHTML = `
       <div style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);display:flex;align-items:flex-end" onclick="if(event.target===this)Profile._closeModal()">
         <div style="background:var(--bg3);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));width:100%">
-          <div class="t-heading" style="margin-bottom:16px">${escapeHtml(habit.icon)} ${escapeHtml(habit.name)}</div>
+          <div class="t-heading" style="margin-bottom:16px"><span class="sc-icon-slot">${SCIcon.draw(habit.icon)}</span> ${escapeHtml(habit.name)}</div>
           <div class="ob-field"><div class="ob-label">Name</div><input class="ob-input" id="edit-custom-name" value="${escapeHtml(habit.name)}"></div>
           <div class="ob-field"><div class="ob-label">Quit date</div><input class="ob-input" type="datetime-local" id="edit-custom-quit" value="${DateTimeLocal.toInputValue(habit.quitTime)}"></div>
           <button type="button" class="btn btn-primary" onclick="Profile._saveCustomEdit('${id}')">Save</button>

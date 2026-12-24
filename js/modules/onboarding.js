@@ -40,7 +40,7 @@ const Onboarding = (() => {
       <div class="habit-grid" id="habit-grid">
         ${Object.entries(habits).map(([key, h]) => `
           <button type="button" class="habit-chip${selectedHabits.includes(key) ? ' selected' : ''}" aria-pressed="${selectedHabits.includes(key)}" data-habit="${key}" onclick="Onboarding._toggleHabit('${key}')">
-            <span class="habit-chip-icon" aria-hidden="true">${h.icon}</span>
+            <span class="habit-chip-icon" aria-hidden="true">${SCIcon.draw(h.icon)}</span>
             <span class="habit-chip-name">${h.name}</span>
           </button>
         `).join('')}
@@ -60,7 +60,7 @@ const Onboarding = (() => {
       const fields = h.configFields.filter(f => f.type !== 'hidden');
       return `<div style="margin-bottom:28px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-          <span style="font-size:1.6rem">${h.icon}</span>
+          <span style="font-size:1.6rem">${SCIcon.draw(h.icon)}</span>
           <span class="t-heading">${h.name}</span>
         </div>
         ${window.STOP_SAFELY?.[key] ? `<div class="safety-note" role="note">${window.STOP_SAFELY[key]}</div>` : ''}

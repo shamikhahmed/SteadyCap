@@ -1,8 +1,8 @@
 {
   "app": "SteadyCap",
-  "version": "2.8.0",
-  "swCache": "steadycap-v71",
+  "version": "2.8.1",
+  "swCache": "steadycap-v72",
   "updated": "2026-12-24",
-  "notes": "HIG 3 release: Apple-feel redesign, iPhone scroll/sheets, a11y axe smoke; G-8 SW steadycap-v71 / ?v=70",
+  "notes": "HIG 3 release: Apple-feel redesign, iPhone scroll/sheets, a11y axe smoke; G-8 SW steadycap-v72 / ?v=70",
   "motionContract": "capricorn-tooling/shared/design-system/MOTION.md"
 }

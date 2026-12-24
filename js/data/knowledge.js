@@ -102,8 +102,8 @@ const KNOWLEDGE_DB = [
 `
   },
   {
-    id: 'k8', category: 'Sleep', title: 'How Every Addiction Destroys Your Sleep',
-    preview: 'Every substance and behavioural addiction disrupts sleep architecture in measurable ways.',
+    id: 'k8', category: 'Sleep', title: 'What Quitting Does to Your Sleep',
+    preview: 'Nicotine, alcohol and cannabis all change sleep. What to expect in the first weeks.',
     evidence: 'General guidance',
     content: `
 <h2>Sleep and Addiction</h2>

@@ -21,7 +21,7 @@ LOG_DIR="$ROOT/qa/release/logs"
 SUMMARY="$ROOT/qa/release/SUMMARY.md"
 mkdir -p "$LOG_DIR"
 
-EXPECT_VERSION="2.8.0"
+EXPECT_VERSION="2.8.1"
 EXPECT_SW="steadycap-v70"
 STAGE_PORT="${STAGE_PORT:-8860}"
 ALLOW_PATHS="${ALLOW_PATHS:-index.html landing.html pitch.html presentation.html privacy.html changelog.html screen-gallery.html sw.js manifest.json VERSION.json css js assets}"

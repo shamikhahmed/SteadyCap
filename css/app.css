@@ -2038,3 +2038,15 @@ html[data-theme="light"] #nav{background:var(--sc-hex-fff8f2)}
   font-size: 0.875rem;
   line-height: 1.5;
 }
+
+/* Line icons follow the text colour around them. */
+.sc-icon{display:block;flex-shrink:0}
+.sc-icon-slot{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--teal);vertical-align:-0.2em}
+.habit-chip-icon,.system-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--teal)}
+.cap-tab .sc-icon{display:inline-block;vertical-align:-0.22em;margin-inline-end:4px}
+.t-heading .sc-icon-slot{margin-inline-end:4px}
+.journal-mood{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text2)}
+.journal-mood svg{width:18px;height:18px}
+/* Today: headings, cards and rows share one left edge and one rhythm. */
+.today-simple .section-header{padding-inline:4px;margin:28px 0 12px !important}
+.today-simple .due-row{padding:14px 16px}

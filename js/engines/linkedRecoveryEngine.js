@@ -257,7 +257,7 @@ const LinkedRecoveryEngine = (() => {
           severity: minHrs < 168 ? 'high' : 'medium',
           icon: cluster.label.includes('Nicotine') ? '⚠️' : '🔗',
           title: `${cluster.label} — linked recovery`,
-          body: `${cluster.message} Limiting: ${limiting.join(', ')} (${RecoveryEngine.formatDuration(minHrs)}).`,
+          body: `${cluster.message} Most recent: ${limiting.join(', ')} (${RecoveryEngine.formatDuration(minHrs)}).`,
         });
       }
     }

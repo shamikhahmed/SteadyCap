@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'steadycap-v71';
+const CACHE = 'steadycap-v72';
 const ASSETS = [
   './css/capricorn-core.css',
   './',
@@ -35,6 +35,7 @@ const ASSETS = [
   './js/engines/financeEngine.js',
   './js/engines/triggerEngine.js',
   './js/ui/charts.js',
+  './js/ui/icons.js',
   './js/ui/scroll-lock.js',
   './js/ui/navigation.js',
   './js/modules/state.js',
