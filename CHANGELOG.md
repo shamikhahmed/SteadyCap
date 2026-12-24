@@ -1,3 +1,7 @@
+## [2.8.2] — 2026-12-24 · One object per app
+
+- New presentation with the app's own object and real screens.
+
 ## [2.8.1] — 2026-12-24 · One object per app
 
 - Journal history shows how each day felt. It used to print "undefined".

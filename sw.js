@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'steadycap-v72';
+const CACHE = 'steadycap-v73';
 const ASSETS = [
   './css/capricorn-core.css',
   './',

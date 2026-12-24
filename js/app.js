@@ -1,5 +1,5 @@
 'use strict';
-window.APP_VERSION = '2.8.1';
+window.APP_VERSION = '2.8.2';
 const App = (() => {
   let splashSkipListeners = null;
 
@@ -56,7 +56,7 @@ const App = (() => {
     attachSplashSkipListeners();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=72').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=73').catch(() => {});
       });
     }
 
