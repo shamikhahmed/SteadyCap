@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'steadycap-v73';
+const CACHE = 'steadycap-v74';
 const ASSETS = [
   './css/capricorn-core.css',
   './',
@@ -82,9 +82,20 @@ const ASSETS = [
   './assets/fonts/ibm-plex-mono-700.woff2',
 ];
 
+// Every file gets three tries, a little apart, so one dropped request on a weak connection does not cost offline use.
+async function saveAll(cache, urls) {
+  let left = urls;
+  for (let n = 0; left.length && n < 3; n += 1) {
+    if (n) await new Promise((done) => setTimeout(done, n * 1500));
+    const tried = await Promise.allSettled(left.map((u) => cache.add(u)));
+    left = left.filter((_, i) => tried[i].status === 'rejected');
+  }
+  if (left.length) throw new Error('Could not save ' + left.join(', ')); // the app keeps its last complete copy and tries again on the next visit
+}
+
 self.addEventListener('install', e => {
   // No skipWaiting/clients.claim: a new worker waits for the next cold launch instead of swapping a running app.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(CACHE).then(c => saveAll(c, ASSETS)));
 });
 
 self.addEventListener('activate', e => {

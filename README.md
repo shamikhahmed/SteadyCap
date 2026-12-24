@@ -5,7 +5,7 @@
 
 ![A walnut spirit level](assets/pitch/object.webp)
 
-**Version:** 2.8.2 · [Open SteadyCap](https://shamikhahmed.github.io/SteadyCap/) · [Presentation](https://shamikhahmed.github.io/SteadyCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/steadycap/)
+**Version:** 2.8.3 · [Open SteadyCap](https://shamikhahmed.github.io/SteadyCap/) · [Presentation](https://shamikhahmed.github.io/SteadyCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/steadycap/)
 
 <p><img src="assets/pitch/1.webp" alt="One thing due now." width="200"> <img src="assets/pitch/2.webp" alt="Help in the worst minute." width="200"> <img src="assets/pitch/3.webp" alt="It will not shame you." width="200"> <img src="assets/pitch/4.webp" alt="It will not shame you." width="200"></p>
 
@@ -104,7 +104,7 @@ Built by Shamikh Ahmed.
 
 ## Screen gallery
 
-> Latest Playwright matrix: **14** shots (7 screens × mobile/desktop) · v2.8.2 · captured **2026-11-26** (post-motion craft) → `docs/screenshots/gallery/`
+> Latest Playwright matrix: **14** shots (7 screens × mobile/desktop) · v2.8.3 · captured **2026-11-26** (post-motion craft) → `docs/screenshots/gallery/`
 
 ```bash
 npm run gallery        # regenerate docs/screenshots/gallery/ (14 shots)
